@@ -104,3 +104,34 @@ def calculate_paperback_royalty(
         "royalty_rate": float(rate),
         "royalty_per_copy": float(royalty),
     }
+
+
+def calculate_minimum_price(
+    pages, ink_type="black", trim_size="regular"
+):
+    """Estimate the minimum US paperback list price."""
+    from decimal import ROUND_CEILING
+
+    printing_cost = Decimal(str(
+        calculate_printing_cost(
+            pages, ink_type, trim_size
+        )
+    ))
+
+    threshold = Decimal("9.99")
+    cent = Decimal("0.01")
+
+    price_at_50 = (
+        printing_cost / Decimal("0.50")
+    ).quantize(cent, rounding=ROUND_CEILING)
+
+    if price_at_50 < threshold:
+        minimum_price = price_at_50
+    else:
+        price_at_60 = (
+            printing_cost / Decimal("0.60")
+        ).quantize(cent, rounding=ROUND_CEILING)
+
+        minimum_price = max(threshold, price_at_60)
+
+    return float(minimum_price)

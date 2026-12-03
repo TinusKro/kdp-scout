@@ -118,3 +118,43 @@ def test_marketplace_and_currency():
 
     assert result["marketplace"] == "Amazon.com"
     assert result["currency"] == "USD"
+
+
+import pytest
+
+from kdp_scout.royalty_calculator import calculate_minimum_price
+
+
+@pytest.mark.parametrize(
+    "pages, ink_type, trim_size, expected",
+    [
+        (100, "black", "regular", 4.60),
+        (40, "black", "large", 5.68),
+        (32, "premium_color", "large", 8.40),
+        (90, "standard_color", "large", 9.24),
+        (112, "standard_color", "large", 9.99),
+        (100, "premium_color", "large", 15.00),
+        (102, "premium_color", "large", 15.27),
+    ],
+)
+def test_minimum_price_scenarios(
+    pages, ink_type, trim_size, expected
+):
+    assert calculate_minimum_price(
+        pages, ink_type, trim_size
+    ) == expected
+
+
+def test_minimum_price_invalid_pages():
+    with pytest.raises(ValueError):
+        calculate_minimum_price(10)
+
+
+def test_minimum_price_invalid_ink():
+    with pytest.raises(ValueError):
+        calculate_minimum_price(100, "invalid")
+
+
+def test_minimum_price_invalid_trim():
+    with pytest.raises(ValueError):
+        calculate_minimum_price(100, "black", "invalid")
