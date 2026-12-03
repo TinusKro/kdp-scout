@@ -2856,6 +2856,8 @@ from kdp_scout.cli_automation import automate, seeds, cron
 main.add_command(automate)
 main.add_command(seeds)
 main.add_command(cron)
+from kdp_scout.cli_royalty import royalty
+main.add_command(royalty)
 
 
 if __name__ == '__main__':
