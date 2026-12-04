@@ -2858,6 +2858,8 @@ main.add_command(seeds)
 main.add_command(cron)
 from kdp_scout.cli_royalty import royalty
 main.add_command(royalty)
+from kdp_scout.cli_sales_target import sales_target
+main.add_command(sales_target)
 
 
 if __name__ == '__main__':
