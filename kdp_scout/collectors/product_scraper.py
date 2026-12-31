@@ -271,7 +271,7 @@ class ProductScraper:
         text = soup.get_text()
         # Look for "#1,234 in Kindle Store" pattern
         overall_match = re.search(
-            r'#([\d,]+)\s+in\s+(?:Amazon\s+)?(?:Kindle\s+Store|Books)',
+            r'#([\d,]+)\s+in\s+(?:Amazon\s+)?(?:Kindle\s+Store|Books)(?=\s*(?:\(|$|\n|#))',
             text,
             re.IGNORECASE,
         )
@@ -286,7 +286,7 @@ class ProductScraper:
         for match in cat_matches:
             rank = int(match.group(1).replace(',', ''))
             category = match.group(2).strip()
-            if category.lower() not in ('kindle store', 'books'):
+            if category.lower() not in ('kindle store', 'books', 'amazon books', 'amazon kindle store'):
                 bsr_categories[category] = rank
 
         return bsr_overall, bsr_categories
